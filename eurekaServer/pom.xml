@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.6</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>com.example</groupId>
+    <artifactId>eurekaServer</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>eurekaServer</name>
+    <description>Servidor de descubrimiento (Eureka): el "recepcionista" que sabe donde esta cada microservicio</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <spring-cloud.version>2025.1.1</spring-cloud.version>
+    </properties>
+
+    <dependencies>
+        <!-- LO UNICO QUE NECESITA EUREKA: el servidor de Eureka en si -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+        </dependency>
+        <!-- Endpoints de salud (/actuator/health). Opcional pero util -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!--
+            SACADAS: venian del Initializr pero Eureka no las usa y algunas rompen el arranque.
+
+            - spring-boot-starter-data-jpa / data-jdbc / jdbc + mysql-connector-j + postgresql:
+              Eureka NO tiene base de datos. Con estas dependencias Spring Boot intenta crear
+              un DataSource, no encuentra la URL y falla con "Failed to configure a DataSource".
+
+            - spring-cloud-starter-config:
+              es el cliente de Spring Cloud Config. Sin "spring.config.import" el arranque falla.
+
+            - spring-cloud-config-server:
+              solo sirve si este proyecto fuera un servidor de configuracion (no lo es).
+
+            - spring-cloud-starter-gateway-server-webmvc:
+              el gateway es otro proyecto (/gateway), no va aca.
+
+            - spring-cloud-starter-netflix-eureka-client:
+              Eureka no se registra a si mismo (register-with-eureka=false).
+
+            - spring-boot-starter-restclient / webmvc / lombok / devtools: no se usan aca.
+        -->
+
+        <!-- Tests -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Alinea las versiones de todas las dependencias de Spring Cloud -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

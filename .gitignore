@@ -1,0 +1,16 @@
+# IntelliJ: workspace.xml guarda las variables de entorno, INCLUIDA la DB_PASSWORD. No subir nunca.
+.idea/
+*.iml
+
+# Lo que genera Maven al compilar
+target/
+
+# Claves y variables locales
+.env
+.env.*
+
+# Herramientas y notas personales
+.qodo/
+.claude/
+ANALISIS-GATEWAY.md
+*.log
